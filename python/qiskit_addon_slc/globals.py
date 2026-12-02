@@ -26,6 +26,17 @@ This module provides a number of globally configurable settings.
 """
 
 import sys
+from warnings import warn
+
+# The bounds modules import this one too. `stacklevel=2` attributes their import to them rather than
+# to the user, so the default filters only show this warning when users import it themselves.
+warn(
+    "The `qiskit_addon_slc.globals` import location is deprecated and has moved to "
+    "`qiskit_mitigation.slc.globals` in the qiskit-mitigation package. Note that the settings of the "
+    "two modules are independent: changing them here does not affect `qiskit_mitigation.slc`.",
+    category=DeprecationWarning,
+    stacklevel=2,
+)
 
 PROGRESS_POLLING_PERIOD = 5
 """The polling period for the progress indicator of the commutator bound task computation.
