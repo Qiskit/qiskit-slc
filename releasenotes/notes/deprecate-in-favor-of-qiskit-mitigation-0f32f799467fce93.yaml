@@ -1,0 +1,17 @@
+---
+deprecations:
+  - |
+    The ``qiskit-addon-slc`` package has been deprecated, and no further releases are expected to
+    be made. Its functionality has moved to the ``qiskit_mitigation.slc`` module of the
+    ``qiskit-mitigation`` package. Importing ``qiskit_addon_slc`` or any of its public modules now
+    emits a ``DeprecationWarning``. Users are encouraged to migrate to ``qiskit-mitigation`` by
+    adjusting their declared project dependency and subsequently updating their import locations as
+    follows:
+
+    - ``qiskit_addon_slc.bounds`` -> ``qiskit_mitigation.slc.bounds``
+    - ``qiskit_addon_slc.utils`` -> ``qiskit_mitigation.slc.utils``
+    - ``qiskit_addon_slc.visualization`` -> ``qiskit_mitigation.slc.visualization``
+    - ``qiskit_addon_slc.globals`` -> ``qiskit_mitigation.slc.globals``
+
+    Note that ``qiskit_addon_slc.globals`` and ``qiskit_mitigation.slc.globals`` are independent:
+    changing a setting in one does not affect the other.
