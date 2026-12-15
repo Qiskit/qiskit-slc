@@ -36,6 +36,8 @@ notice.
 .. autofunction:: remove_measure
 """
 
+from warnings import warn
+
 from qiskit.circuit import BoxOp
 
 from .annotations import map_modifier_ref_to_ref
@@ -57,3 +59,11 @@ __all__ = [
     "map_modifier_ref_to_ref",
     "remove_measure",
 ]
+
+warn(
+    "The `qiskit_addon_slc.utils` import location is deprecated and has moved to "
+    "`qiskit_mitigation.slc.utils` in the qiskit-mitigation package. Users are encouraged to "
+    "migrate to the new package and import locations to receive further updates.",
+    category=DeprecationWarning,
+    stacklevel=2,
+)
