@@ -55,6 +55,8 @@ directly, but may prove useful for additional development on top of this package
    :show-inheritance:
 """
 
+from warnings import warn
+
 from .backward import compute_backward_bounds, time_evolved_norm_backward
 from .commutator_bounds import CommutatorBounds, compute_bounds
 from .forward import compute_forward_bounds, time_evolved_norm_forward
@@ -75,3 +77,11 @@ __all__ = [
     "time_evolved_norm_backward",
     "time_evolved_norm_forward",
 ]
+
+warn(
+    "The `qiskit_addon_slc.bounds` import location is deprecated and has moved to "
+    "`qiskit_mitigation.slc.bounds` in the qiskit-mitigation package. Users are encouraged to "
+    "migrate to the new package and import locations to receive further updates.",
+    category=DeprecationWarning,
+    stacklevel=2,
+)

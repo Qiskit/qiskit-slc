@@ -33,6 +33,8 @@ This module provides visualization methods for shaded lightcones.
 
 from __future__ import annotations
 
+from warnings import warn
+
 from .accumulate_filtered_bounds import accumulate_filtered_bounds
 from .animate_shaded_lightcone import animate_shaded_lightcone
 from .draw_shaded_lightcone import draw_shaded_lightcone
@@ -46,3 +48,11 @@ __all__ = [
     "overlay_bounds_onto_circuit",
     "render_bounds",
 ]
+
+warn(
+    "The `qiskit_addon_slc.visualization` import location is deprecated and has moved to "
+    "`qiskit_mitigation.slc.visualization` in the qiskit-mitigation package. Users are encouraged "
+    "to migrate to the new package and import locations to receive further updates.",
+    category=DeprecationWarning,
+    stacklevel=2,
+)

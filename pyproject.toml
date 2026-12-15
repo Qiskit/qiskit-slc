@@ -173,6 +173,12 @@ enable = [
 
 [tool.pytest.ini_options]
 testpaths = ["./python/qiskit_addon_slc/", "./tests/"]
+# The tests import the deprecated package themselves. `tests/test_deprecation.py` checks the
+# warnings in subprocesses, which these filters do not affect.
+filterwarnings = [
+    "ignore:The qiskit-addon-slc package is deprecated:DeprecationWarning",
+    "ignore:The `qiskit_addon_slc\\.[a-z_]+` import location is deprecated:DeprecationWarning",
+]
 
 [tool.ruff]
 line-length = 100
